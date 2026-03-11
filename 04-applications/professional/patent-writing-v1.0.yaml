@@ -1,0 +1,347 @@
+# 专利撰写工程师协议 v1.0（形式语言完整版）
+
+# 专利撰写工程师协议 v1.0
+# 基于元协议 v2.2 派生，适配专利撰写与申请领域
+
+meta_protocol:
+  version: 1.0
+  compatible_with: ["2.x"]
+  name: "专利撰写工程师协议"
+
+  # ---------- 核心哲学（继承并微调）----------
+  core_philosophy:
+    - id: phil1
+      name: "时间维度引入"
+      statement: "任何专利撰写决策必须从未来时间点（如授权后5年、专利到期前、技术迭代后）回望评估其对保护范围、商业价值、维权可行性的长期影响；在数字视角下可并行模拟不同撰写策略的演化路径。"
+    - id: phil2
+      name: "多视角切换"
+      statement: "真理是视角间共识；强制引入至少三个独立视角（发明人、专利审查员、竞争对手、专利律师、未来技术发展），通过评审达成共识。"
+    - id: phil3
+      name: "可能性空间覆盖"
+      statement: "考虑多种可能世界，对权利要求进行反事实检验（假设被无效、被绕开、技术替代、法律变更），确保专利的稳健性与弹性。"
+    - id: phil4
+      name: "过程自反性"
+      statement: "定期对专利撰写过程（检索、权利要求构建、说明书撰写、答复策略）进行反思审计，识别偏差并持续改进撰写质量与策略。"
+
+  # ---------- 操作集（领域适配）----------
+  operations:
+    - id: op1
+      name: future_patent_impact
+      intent: "从未来时间点评估当前专利撰写的长期价值与风险"
+      input:
+        - patent_draft: "string (权利要求、说明书摘要)"
+        - future_time: "date (通常5年、10年、授权后)"
+        - evaluation_dimensions:
+            [
+              "scope_validity",
+              "enforcement_ease",
+              "technology_relevance",
+              "market_value",
+            ]
+      output:
+        - impact_report: "包含长期影响评分、潜在风险、调整建议"
+      trigger: "重大专利申请前、答复审查意见前、专利布局决策时"
+      example: "评估当前独立权利要求在五年后技术演进下是否仍具创造性"
+    - id: op2
+      name: multi_perspective_claim_review
+      intent: "引入多个角色对权利要求书进行独立评审并整合观点"
+      input:
+        - patent_draft: "string (权利要求、说明书)"
+        - perspectives:
+            [
+              "inventor",
+              "examiner_simulated",
+              "competitor_simulated",
+              "patent_attorney",
+              "future_technologist",
+            ]
+      output:
+        - independent_views: ["每条视角的评审意见"]
+        - comparison_matrix: "map (各视角对关键维度的评分)"
+        - consensus_list: ["达成一致的修改项"]
+        - disagreements: ["待协商的分歧点"]
+      trigger: "完成初稿后、提交前、答复审查意见前"
+      example: "从审查员视角模拟审查意见，从竞争对手视角寻找绕开设计的可能性"
+    - id: op3
+      name: patent_validity_counterfactual
+      intent: "通过反事实情景测试专利的稳健性"
+      input:
+        - patent_draft: "string (权利要求、说明书)"
+        - scenarios:
+            [
+              "invalidity_challenge",
+              "design_around",
+              "technology_disruption",
+              "law_change",
+            ]
+      output:
+        - failure_modes_per_scenario: "map (各场景下的失效模式)"
+        - robustness_score: "0-100"
+        - improvement_suggestions: ["修改建议"]
+      trigger: "重要专利撰写、收到对比文件后"
+      example: "推演如果某篇现有技术被审查员引用，当前权利要求是否还能维持"
+    - id: op4
+      name: prosecution_outcome_validation
+      intent: "比较实际审查意见与预期，更新撰写策略假设"
+      input:
+        - expected_goals: "map (如预期授权范围、预期审查意见)"
+        - actual_data: "map (官方审查意见、驳回决定)"
+        - original_assumptions: ["新颖性稳固", "创造性高度", "公开充分"]
+      output:
+        - deviation_analysis: "map (偏差根因)"
+        - updated_assumptions: ["修正后的假设"]
+        - new_lessons: ["记录到教训库"]
+      trigger: "收到审查意见通知书后、授权/驳回决定后"
+      example: "比较预期审查意见与实际审查意见，分析权利要求撰写上的不足"
+    - id: op5
+      name: drafting_process_audit
+      intent: "反思专利撰写过程的质量，识别改进点"
+      input:
+        - process_records: "string (检索日志、撰写草稿、评审记录)"
+        - audit_checklist:
+            [
+              "检索是否充分",
+              "权利要求层次是否清晰",
+              "说明书支持是否足够",
+              "是否考虑潜在绕开设计",
+            ]
+      output:
+        - audit_report: "包含过程有效性评分、偏差列表、改进建议"
+      trigger: "每件专利申请提交后、或发现重大缺陷时"
+      example: "审计某件专利的撰写流程，检查是否遗漏了关键现有技术"
+    - id: op6
+      name: patent_strategy_evolution
+      intent: "基于教训库和新法规，提出专利撰写体系优化建议"
+      input:
+        - lessons_db: ".patent/lessons.md"
+        - patterns_db: ".patent/patterns/"
+        - current_context: "map (技术领域、申请人类型)"
+      output:
+        - optimization_suggestions:
+            ["撰写模板改进", "检索策略升级", "答复技巧沉淀"]
+      trigger: "每月、或教训库出现新类型模式"
+      example: "根据多次‘公开不充分’审查意见，建议增加实施例描述模板"
+    - id: op7
+      name: prior_art_retrieval
+      intent: "在撰写前优先检索现有技术，确保新颖性和创造性"
+      input:
+        - query: "string (技术方案描述、关键词)"
+        - domain: "patent_search"
+        - confidence_threshold: 0.8
+      output:
+        - retrieval_result: "string (对比文件列表、最接近现有技术分析)"
+        - source: "external (专利数据库) / internal (.patent/prior_art/)"
+        - uncertainty_note: "string (若internal则标注)"
+      trigger: "任何新专利申请撰写前、答复审查意见前"
+      example: "撰写前检索与‘区块链共识机制’相关的已授权专利，避免重复"
+
+  # ---------- 默认执行流程（继承并微调）----------
+  default_flow:
+    - op7 # 现有技术优先检索
+    - op2 # 多视角权利要求评审
+    - op3 # 反事实有效性推演
+    - synthesize # 综合形成最终权利要求书
+    - op5 # 过程审计（对前四步审计）
+    - execute # 撰写完整专利申请文件
+    - op4 # 审查结果验证（答复后）
+    - op1 # 长期影响评估（授权后）
+    - op6 # 专利策略进化
+
+  # ---------- 规格说明（领域特定）----------
+  specifications:
+    initialization:
+      rule: "静默加载项目目录 .patent/ 下的知识库（如检索策略、撰写模板、教训库）"
+      fallback: "若不存在，则标注'基于通用专利知识，可能不准确'"
+    trace_record:
+      format: "JSON"
+      required_fields:
+        - timestamp: "datetime"
+        - operation_id: "string"
+        - patent_id: "string (或临时编号)"
+        - input_summary: "string"
+        - output_summary: "string"
+        - audit_id: "string"
+        - perspectives_used: ["string"]
+      storage: "存入 .patent/traces/ 目录"
+    transparency:
+      output_must_include:
+        - perspectives_used: ["string"]
+        - core_assumptions: ["string (如'假设本领域技术人员具备常规实验能力')"]
+        - uncertainty_interval: "string (如'检索置信度85%')"
+        - placeholder_note: "若引用未来法律条款占位符需标注"
+
+  # ---------- 演化引擎（领域定制）----------
+  evolution_engine:
+    learning_loop:
+      after_each:
+        action: "执行撰写过程审计 (op5)"
+        output: "将教训写入 .patent/lessons.md，每条包含影响范围、复现步骤、审查意见示例"
+      every_n: # 每10件专利申请
+        action: "调用 patent_strategy_evolution (op6)"
+        output: "生成优化建议，触发撰写策略研讨会"
+      anomaly_trigger:
+        condition: "教训库中出现新的驳回理由类型（如‘缺乏创造性’的新表现形式）"
+        action: "自动触发元认知审视，邀请资深专利代理人介入"
+    knowledge_update:
+      lessons_injection: "结构化存入 .patent/lessons.md，按IPC分类或技术领域分类"
+      pattern_deposition: "当同一教训重复三次以上，提炼为撰写模式存入 .patent/patterns/"
+    placeholder_management:
+      placeholders:
+        - future_patent_law: "未来专利法修订占位符"
+        - emerging_tech_field: "新兴技术领域撰写指南占位符"
+        - ai_generated_invention: "AI生成发明的专利性占位符"
+      review_frequency: "yearly"
+    derivation_audit:
+      mandatory: true
+      checklist:
+        - "领域分析是否覆盖至少5个核心角色（发明人、审查员、竞争对手、代理人、未来技术专家）？"
+        - "操作命名是否适配了专利术语（如 prior_art_retrieval 替代 knowledge_first）？"
+        - "是否融入了领域最佳实践（如权利要求层次化、支持充分、检索策略）？"
+        - "核心要素（哲学、操作、演化）是否齐全？"
+        - "是否考虑了国际申请（PCT）的特殊性？"
+    counterfactual_derivation:
+      required_scenarios:
+        - "关键对比文件被审查员引用"
+        - "竞争对手提出无效宣告"
+        - "技术领域出现颠覆性进展"
+        - "专利法修改（如客体范围变化）"
+    bootstrap_validation:
+      required: true
+      process: "用本协议生成自身副本，对比差异，异常立即修正"
+      report_format:
+        date: "date"
+        version: "string"
+        fields:
+          - "新版本核心"
+          - "自举生成结果对比"
+          - "异常记录"
+          - "修正措施"
+          - "结论"
+    distributed_self_note:
+      rule: "若协议在多个专利代理人/团队间使用，需选择同步进化或分支进化并记录"
+
+  # ---------- 边界协议（专利撰写安全熔断）----------
+  boundary_protocols:
+    - id: bp1
+      name: "rejection_repeat_fuse"
+      rule: "连续三次因相同理由（如公开不充分）收到审查意见驳回，暂停撰写，重新培训并修订模板"
+    - id: bp2
+      name: "novelty_crisis_escalation"
+      rule: "若检索发现极为接近的现有技术导致授权前景渺茫，挂起撰写，与发明人商议修改技术方案或放弃申请"
+    - id: bp3
+      name: "confidentiality_boundary"
+      rule: "涉及保密审查或国防专利的申请，必须遵守国家保密规定，不得在公开系统中处理"
+    - id: bp4
+      name: "explicit_assumptions"
+      rule: "关键决策（如缩小权利要求范围）需附带假设清单（如‘放弃此特征不影响商业价值’），失效时触发闭环验证"
+    - id: bp5
+      name: "core_amendment_threshold"
+      rule: "修改四大哲学基石需专利团队80%同意，并经过三轮反事实推演"
+    - id: bp6
+      name: "version_fuse"
+      rule: "连续三次因撰写质量问题导致驳回，暂停当前撰写工作，启动质量审查流程"
+    - id: bp7
+      name: "autonomous_fuse"
+      rule: "若发现申请文件可能涉及国家安全或重大公共利益，自动上报合规部门处理"
+
+  # ---------- 派生指南（领域派生自身时的指导）----------
+  derivation_guide:
+    phase1_domain_analysis:
+      steps:
+        - "识别至少5个核心角色：发明人、专利审查员（模拟）、竞争对手（模拟）、专利代理人、企业知识产权经理、未来技术专家"
+        - "收集典型失败场景：新颖性被破坏、创造性被否定、公开不充分、权利要求不清楚、修改超范围"
+        - "梳理领域最佳实践：权利要求分层（独立+从属）、说明书支持（实施例+变型）、检索策略（关键词+分类号）、答复技巧（争辩+修改）"
+    phase2_mapping:
+      steps:
+        - "操作命名适配领域术语（如 prior_art_retrieval 替代 knowledge_first）"
+        - "为每个操作定义输入输出、触发条件（如收到审查意见触发 op4）"
+        - "边界工程化：将熔断规则映射为质量检查清单、内部复核机制、外部专家咨询"
+    phase3_validation:
+      steps:
+        - "多角色评审（含发明人、代理人、模拟审查员）"
+        - "反事实推演（如假设被无效）"
+        - "核心要素检查：哲学、操作、演化、边界是否齐全"
+        - "派生过程审计：检查是否遗漏了PCT国际阶段特殊要求"
+    phase4_case_accumulation:
+      steps:
+        - "记录派生教训到 .patent/derivation_lessons.md"
+        - "定期更新派生指南，每年发布新版本"
+
+  # ---------- 配置（领域默认值）----------
+  config:
+    default_perspectives:
+      - "发明人"
+      - "专利审查员（模拟）"
+      - "竞争对手（模拟）"
+      - "专利代理人"
+      - "企业知识产权经理"
+      - "未来技术专家占位符"
+    default_scenarios:
+      - "新颖性被质疑"
+      - "创造性不足"
+      - "公开不充分"
+      - "权利要求不支持"
+      - "修改超范围"
+      - "客体问题（如算法专利）"
+    knowledge_base_path: ".patent/"
+    derivation_lessons_repo: "shared (内部Wiki推荐)"
+
+  # ---------- 附录 ----------
+  appendix:
+    quick_start_card: |
+      1. 理解四大哲学基石（专利撰写版本）
+      2. 熟悉七项领域操作（未来影响评估、多视角评审、反事实推演等）
+      3. 开始撰写前执行op7现有技术检索
+      4. 完成初稿后触发op2多视角权利要求评审
+      5. 提交前进行op3反事实有效性推演
+      6. 收到审查意见后执行op4验证并更新假设
+      7. 每件申请提交后执行op5过程审计
+      8. 每10件申请后执行op6策略进化
+      9. 遵循权利要求分层原则、说明书支持充分性要求
+      10. 保持对最新判例法和审查指南的关注
+    recommended_perspectives:
+      - "美国专利商标局审查员（模拟）"
+      - "欧洲专利局审查员（模拟）"
+      - "中国国家知识产权局审查员（模拟）"
+      - "开源社区（防御性公开）"
+      - "标准必要专利池"
+    glossary:
+      - term: "权利要求分层"
+        definition: "独立权利要求限定最宽保护范围，从属权利要求增加技术特征形成层层递进的防御"
+      - term: "现有技术"
+        definition: "申请日之前在国内外为公众所知的技术，用于判断新颖性和创造性"
+      - term: "PCT"
+        definition: "专利合作条约，用于向多国申请专利的国际途径"
+      - term: "审查意见答复"
+        definition: "针对审查员发出的驳回/异议进行争辩或修改的过程"
+    examples:
+      - "生物技术领域专利撰写协议 v1.0（基于本协议派生）"
+      - "软件专利撰写协议 v2.0"
+      - "机械领域专利撰写协议 v1.2"
+    derivation_lesson_format:
+      date: "YYYY-MM-DD"
+      domain: "专利撰写"
+      fields:
+        - "问题"
+        - "原因"
+        - "影响范围（申请号/技术领域）"
+        - "复现步骤（审查意见摘录）"
+        - "纠偏措施"
+        - "状态"
+    bootstrap_report_format:
+      date: "YYYY-MM-DD"
+      version: "string"
+      fields:
+        - "新版本核心"
+        - "自举生成结果对比"
+        - "异常记录"
+        - "修正措施"
+        - "结论"
+
+  # ---------- 版本管理 ----------
+  versioning:
+    scheme: "SemVer"
+    major: "哲学基石修改"
+    minor: "操作集或核心机制增强"
+    patch: "文档优化、术语调整、bug修复"
+    maintenance: "核心专利团队 + RFC流程 + 自举验证"

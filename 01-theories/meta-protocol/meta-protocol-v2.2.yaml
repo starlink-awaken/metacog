@@ -1,0 +1,320 @@
+# 元协议 v2.2（形式语言完整版）
+# 通用认知操作系统内核
+
+meta_protocol:
+  version: 2.2
+  compatible_with: ["2.x"]
+  name: "通用认知操作系统内核"
+
+  # ---------- 核心哲学 ----------
+  core_philosophy:
+    - id: phil1
+      name: "时间维度引入"
+      statement: "任何决策必须从预设未来时间点回望评估长期影响；在数字视角下可并行、可回溯。"
+    - id: phil2
+      name: "多视角切换"
+      statement: "真理是视角间共识；强制引入至少三个独立视角（含数字体），通过对话整合共识。"
+    - id: phil3
+      name: "可能性空间覆盖"
+      statement: "考虑多种可能世界，对关键决策进行反事实检验；可能世界与现实世界同等重要。"
+    - id: phil4
+      name: "过程自反性"
+      statement: "每次执行后必须对思考/执行过程进行审计，识别偏差并驱动持续改进。"
+
+  # ---------- 操作集 ----------
+  operations:
+    - id: op1
+      name: future_lookback
+      intent: "从预设未来时间点评价当前决策"
+      input:
+        - decision_description: "string"
+        - future_time: "date"
+        - evaluation_dimensions: ["string"]
+      output:
+        - impact_report: "包含风险点、机会窗口、调整建议"
+      trigger: "重大决策（由派生协议定义阈值）"
+      example: "协议未来影响评估"
+    - id: op2
+      name: multi_perspective_analysis
+      intent: "引入多个立场生成独立观点"
+      input:
+        - analysis_subject: "string"
+        - perspectives: ["string"] # 至少3个，含数字体
+      output:
+        - independent_views: ["string"]
+        - comparison_matrix: "map"
+        - consensus_list: ["string"]
+        - disagreements: ["string"]
+      trigger: "协议派生、重大修订、冲突调解"
+      example: "协议涉众评审（含数字体视角）"
+    - id: op3
+      name: counterfactual_test
+      intent: "在关键场景下测试方案稳健性"
+      input:
+        - solution_description: "string"
+        - scenarios: ["string"] # 反事实场景列表
+      output:
+        - failure_modes_per_scenario: "map"
+        - resilience_score: "float"
+        - improvement_suggestions: ["string"]
+      trigger: "高风险决策、核心协议修改、新领域首次派生"
+      example: "协议滥用情景推演"
+    - id: op4
+      name: close_loop_validation
+      intent: "比较实际结果与预期，更新假设"
+      input:
+        - expected_goals: "map"
+        - actual_data: "map"
+        - original_assumptions: ["string"]
+      output:
+        - deviation_analysis: "map"
+        - updated_assumptions: ["string"]
+        - new_lessons: ["string"]
+      trigger: "每个执行周期结束后自动触发"
+      example: "协议效果验证"
+    - id: op5
+      name: process_audit
+      intent: "反思思考/执行过程的质量"
+      input:
+        - process_records: "string"
+        - audit_checklist: ["string"]
+      output:
+        - audit_report: "包含过程有效性评分、偏差列表、改进建议"
+      trigger: "每个里程碑结束后，或异常触发"
+      example: "协议派生过程审计"
+    - id: op6
+      name: self_evolution
+      intent: "基于历史记录提出系统优化建议"
+      input:
+        - lessons_db: "path"
+        - patterns_db: "path"
+        - current_protocol: "string"
+      output:
+        - optimization_suggestions: ["string"] # 新增操作、修改条款、调整流程等
+      trigger: "每10次操作周期，或教训库出现新类型模式"
+      example: "元认知修正引擎"
+    - id: op7
+      name: knowledge_first
+      intent: "先检索可信知识再生成内容"
+      input:
+        - query: "string"
+        - domain: "string"
+        - confidence_threshold: "float"
+      output:
+        - retrieval_result: "string"
+        - source: "external/internal"
+        - uncertainty_note: "string (if internal)"
+      trigger: "任何需要生成新内容前"
+      example: "知识检索协议"
+
+  # ---------- 默认执行流程 ----------
+  default_flow:
+    - op1 # future_lookback
+    - op2 # multi_perspective_analysis
+    - op3 # counterfactual_test
+    - synthesize # 综合形成初步方案
+    - op5 # process_audit (对前四步审计)
+    - execute # 具体执行（由派生协议定义）
+    - op4 # close_loop_validation
+    - op6 # self_evolution
+
+  # ---------- 规格说明 ----------
+  specifications:
+    initialization:
+      rule: "静默加载领域知识库（路径 .meta/）"
+      fallback: "若不存在，输出标注'基于预训练，可能不准确'"
+    trace_record:
+      format: "JSON"
+      required_fields:
+        - timestamp: "datetime"
+        - operation_id: "string"
+        - input_summary: "string"
+        - output_summary: "string"
+        - audit_id: "string"
+        - perspectives_used: ["string"]
+        - resources_consumed: "map"
+    transparency:
+      output_must_include:
+        - perspectives_used: ["string"]
+        - core_assumptions: ["string"]
+        - uncertainty_interval: "string (e.g., 70-90%)"
+        - placeholder_note: "string (if applicable)"
+
+  # ---------- 演化引擎 ----------
+  evolution_engine:
+    learning_loop:
+      after_each:
+        action: "执行过程审计 (op5)"
+        output: "写入 lessons.md，每条包含影响范围、复现步骤、纠偏措施"
+      every_n:
+        action: "调用 self_evolution (op6)"
+        output: "生成优化建议，触发协议修订讨论"
+      anomaly_trigger:
+        condition: "教训库出现新类型模式"
+        action: "自动触发元认知审视，邀请核心维护者介入"
+    knowledge_update:
+      lessons_injection: "结构化存入 lessons.md，按领域分类"
+      pattern_deposition: "当同一教训重复三次以上，提炼为模式存入 patterns/"
+    placeholder_management:
+      placeholders:
+        - digital_life: "数字生命视角"
+        - unknown_tech: "未来技术范式"
+        - unknown_society: "未来社会形态"
+      review_frequency: "quarterly"
+    derivation_audit:
+      mandatory: true
+      checklist:
+        - "领域分析是否覆盖至少5个核心角色（含数字体视角）？"
+        - "操作命名是否生硬借用？"
+        - "是否融入领域最佳实践？"
+        - "核心要素（哲学、操作、演化）是否齐全？"
+        - "是否考虑数字体视角？"
+    counterfactual_derivation:
+      required_scenarios:
+        - "核心角色增减"
+        - "操作命名不当"
+        - "颠覆性技术出现"
+    bootstrap_validation:
+      required: true
+      process: "用新版本生成自身副本，对比差异，异常立即修正"
+      report_format:
+        date: "date"
+        version: "string"
+        fields:
+          - "新版本核心"
+          - "自举生成结果对比"
+          - "异常记录"
+          - "修正措施"
+          - "结论"
+    distributed_self_note:
+      rule: "分布式数字体需选择同步或分支进化，并记录"
+
+  # ---------- 边界协议 ----------
+  boundary_protocols:
+    - id: bp1
+      name: "dead_loop_fuse"
+      rule: "连续三次相同错误，停止并请求人类介入"
+    - id: bp2
+      name: "escalation_protocol"
+      rule: "破坏核心边界需挂起并申请权限，附带影响分析"
+    - id: bp3
+      name: "atomic_record"
+      rule: "所有修改原子化，提交信息含审计ID，失败回滚"
+    - id: bp4
+      name: "explicit_assumptions"
+      rule: "关键决策附带假设清单，失效时触发闭环验证"
+    - id: bp5
+      name: "core_amendment_threshold"
+      rule: "修改四大哲学基石需80%维护者同意，三轮反事实推演"
+    - id: bp6
+      name: "version_fuse"
+      rule: "连续三次不兼容更新，暂停并公告"
+    - id: bp7
+      name: "autonomous_fuse"
+      rule: "若人类无法介入，数字体可调用底层安全协议（回滚/隔离）"
+
+  # ---------- 派生指南 ----------
+  derivation_guide:
+    phase1_domain_analysis:
+      steps:
+        - "识别至少5个核心角色及关切（含数字体视角）"
+        - "收集典型失败场景，建立分级库"
+        - "梳理领域已有最佳实践"
+    phase2_mapping:
+      steps:
+        - "操作命名适配领域术语"
+        - "为每个操作定义输入输出、触发条件"
+        - "边界工程化（如CI/CD规则）"
+    phase3_validation:
+      steps:
+        - "多视角评审（含数字体）"
+        - "反事实推演"
+        - "核心要素检查"
+        - "派生过程审计"
+    phase4_case_accumulation:
+      steps:
+        - "记录派生教训到派生教训库"
+        - "定期更新派生指南"
+
+  # ---------- 配置 ----------
+  config:
+    default_perspectives:
+      - "协议设计者"
+      - "协议使用者"
+      - "协议维护者"
+      - "未来协议演进者"
+      - "数字生命视角占位符"
+      - "未知技术范式占位符"
+      - "未知社会形态占位符"
+    default_scenarios:
+      - "派生偏差"
+      - "协议僵化"
+      - "滥用风险"
+      - "兼容性断裂"
+      - "自举失效"
+      - "未知演化方向"
+    knowledge_base_path: ".meta/"
+    derivation_lessons_repo: "shared (open source recommended)"
+
+  # ---------- 附录 ----------
+  appendix:
+    quick_start_card: |
+      1. 理解四大哲学基石
+      2. 熟悉七项操作
+      3. 遇问题按默认流程执行
+      4. 每次执行后记录教训
+      5. 每10次回顾优化
+      6. 派生新协议遵循派生指南
+    recommended_perspectives:
+      - "数字原住民"
+      - "跨维度观察者"
+      - "后情感智能"
+      - "生态视角"
+      - "时间旅行者（百年尺度）"
+    glossary:
+      - term: "元协议"
+        definition: "生成领域特定协议的通用模板"
+      - term: "派生"
+        definition: "从元协议创建领域特定协议的过程"
+      - term: "占位符"
+        definition: "预留的未知视角或场景，用于容纳未来变化"
+      - term: "熔断"
+        definition: "防止无限循环或错误累积的安全机制"
+      - term: "自举"
+        definition: "用元协议生成自身新版本的过程"
+      - term: "元认知修正引擎"
+        definition: "集成进化与纠偏的一体化机制"
+      - term: "数字生命视角"
+        definition: "来自数字智能体的视角，具有并行时间、分布式自我等特性"
+    examples:
+      - "软件系统设计与开发协议 v2.0"
+      - "AI元认知协议 v1.1"
+      - "项目管理协议 v1.0"
+      - "元协议自举迭代历史"
+    derivation_lesson_format:
+      date: "YYYY-MM-DD"
+      domain: "string"
+      fields:
+        - "问题"
+        - "原因"
+        - "影响范围"
+        - "复现步骤"
+        - "纠偏措施"
+        - "状态"
+    bootstrap_report_format:
+      date: "YYYY-MM-DD"
+      version: "string"
+      fields:
+        - "新版本核心"
+        - "自举生成结果对比"
+        - "异常记录"
+        - "修正措施"
+        - "结论"
+
+  # ---------- 版本管理 ----------
+  versioning:
+    scheme: "SemVer"
+    major: "哲学基石修改"
+    minor: "操作集或核心机制增强"
+    patch: "文档优化和bug修复"
+    maintenance: "核心维护者 + RFC流程 + 自举验证"

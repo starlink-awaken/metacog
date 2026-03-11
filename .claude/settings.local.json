@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.md$|\\\\.yaml$\")",
+      "Bash(mv 02-core-protocol/meta-protocol-v2.2.md 01-theories/meta-protocol/)",
+      "Bash(mv 02-core-protocol/meta-protocol-v2.2.yaml 01-theories/meta-protocol/)",
+      "Bash(mv 02-core-protocol/personal-agent-extension.md 01-theories/meta-protocol/)"
+    ]
+  }
+}
